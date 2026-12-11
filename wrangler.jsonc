@@ -1,0 +1,9 @@
+// Cloudflare Workers con archivos estáticos: publica la carpeta public/ tal cual, sin código.
+// Cada push a main la despliega (Workers Builds, conectado al repo en GitHub).
+{
+  "name": "landing",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
