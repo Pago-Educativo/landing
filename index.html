@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pago Educativo: cobros en línea para escuelas, clubes y academias</title>
+  <meta name="description" content="Los representantes pagan pensiones, matrículas y demás valores con tarjeta desde su celular. Su institución ve cada pago confirmado en un panel propio.">
+  <meta property="og:title" content="Pago Educativo">
+  <meta property="og:description" content="Cobros en línea para escuelas, clubes y academias, con Payphone.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="marca" href="#" aria-label="Pago Educativo, inicio">
+        <span class="marca__nombre">Pago <span class="marca__educativo">Educativo</span></span>
+        <span class="marca__linea" aria-hidden="true"><span></span><span></span></span>
+      </a>
+      <nav class="menu" aria-label="Secciones">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#que-incluye">Qué incluye</a>
+        <a class="boton boton--chico" href="#contacto">Solicitar <span class="solo-ancho">una </span>demostración</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="portada">
+      <div class="contenedor portada__rejilla">
+        <div class="portada__texto">
+          <h1>Que los representantes paguen desde el celular, sin filas ni transferencias por confirmar.</h1>
+          <p class="portada__bajada">
+            Cada familia entra con la cédula, ve los valores pendientes de sus hijos y paga con tarjeta a través de Payphone.
+            Su institución ve cada pago confirmado en su propio panel.
+          </p>
+          <div class="portada__acciones">
+            <a class="boton" href="#contacto">Solicitar una demostración</a>
+            <a class="enlace" href="#como-funciona">Ver cómo funciona</a>
+          </div>
+        </div>
+
+        <figure class="demo" aria-labelledby="demo-pie">
+          <div class="demo__tarjeta" id="demo">
+            <div class="demo__encabezado">
+              <p class="demo__estudiante">Valentina Mora Andrade</p>
+              <p class="demo__curso">4.º de Básica, paralelo A</p>
+            </div>
+            <fieldset class="demo__rubros">
+              <legend class="visualmente-oculto">Valores por pagar</legend>
+              <label class="rubro">
+                <input type="checkbox" value="120" checked>
+                <span class="rubro__nombre">Matrícula 2026-2027</span>
+                <span class="rubro__valor">$120,00</span>
+              </label>
+              <label class="rubro">
+                <input type="checkbox" value="95" checked>
+                <span class="rubro__nombre">Pensión de septiembre</span>
+                <span class="rubro__valor">$95,00</span>
+              </label>
+              <label class="rubro">
+                <input type="checkbox" value="95">
+                <span class="rubro__nombre">Pensión de octubre</span>
+                <span class="rubro__valor">$95,00</span>
+              </label>
+              <label class="rubro">
+                <input type="checkbox" value="38">
+                <span class="rubro__nombre">Uniforme deportivo</span>
+                <span class="rubro__valor">$38,00</span>
+              </label>
+            </fieldset>
+            <div class="demo__pie">
+              <p class="demo__total">Total <output id="demo-total" aria-live="polite">$215,00</output></p>
+              <button class="boton boton--ancho" id="demo-pagar" type="button">Pagar con Payphone</button>
+            </div>
+            <div class="sello" id="demo-sello" aria-hidden="true">
+              <span class="sello__estado">Aprobado</span>
+              <span class="sello__detalle">Comprobante enviado</span>
+            </div>
+          </div>
+          <figcaption id="demo-pie" class="demo__nota">
+            Así ve el representante sus valores. Marque o desmarque rubros y pulse pagar: es una simulación, no se cobra nada.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="seccion" id="como-funciona">
+      <div class="contenedor">
+        <h2>Cómo funciona</h2>
+        <ol class="pasos">
+          <li class="paso">
+            <h3>Cargamos su listado</h3>
+            <p>Usted nos envía el Excel de estudiantes y los valores del año: matrícula, pensiones, uniformes, inscripciones a torneos. Nosotros lo dejamos listo.</p>
+          </li>
+          <li class="paso">
+            <h3>Las familias pagan cuando quieren</h3>
+            <p>El representante entra con su cédula, elige qué valores pagar, de uno o de varios hijos a la vez, y paga con tarjeta. Si su tarjeta lo permite, puede diferir.</p>
+          </li>
+          <li class="paso">
+            <h3>Usted ve cada pago</h3>
+            <p>En su panel aparece quién pagó, qué pagó y cuándo, con filtros y exportación a Excel. El representante recibe su comprobante en PDF.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="seccion seccion--clara" id="para-quien">
+      <div class="contenedor para-quien">
+        <h2>Para instituciones que cobran todos los meses</h2>
+        <p class="para-quien__texto">
+          Escuelas y colegios, clubes de natación, academias de gimnasia artística, escuelas de fútbol y de música.
+          Si hoy cobra en efectivo o persigue capturas de transferencias por WhatsApp, esto le ahorra ese trabajo.
+        </p>
+      </div>
+    </section>
+
+    <section class="seccion" id="que-incluye">
+      <div class="contenedor">
+        <h2>Qué incluye</h2>
+        <dl class="incluye">
+          <div class="incluye__item incluye__item--destacado">
+            <dt>Solo cuenta lo que Payphone confirma</dt>
+            <dd>Un pago se marca como aprobado únicamente cuando Payphone lo confirma y el monto coincide. Ningún rubro queda cobrado dos veces. Si un cobro queda en duda, se guarda la respuesta completa de Payphone y lo revisamos con usted.</dd>
+          </div>
+          <div class="incluye__item">
+            <dt>Su dirección y su marca</dt>
+            <dd>Las familias entran por una dirección con el nombre de su institución, y ven su logo y sus colores.</dd>
+          </div>
+          <div class="incluye__item">
+            <dt>Varios hijos en un solo pago</dt>
+            <dd>El comprobante detalla cada valor por estudiante, para que nadie tenga que preguntar qué se pagó.</dd>
+          </div>
+          <div class="incluye__item">
+            <dt>Panel para su equipo</dt>
+            <dd>Valores por año lectivo, consulta de pagos, totales y exportación a Excel.</dd>
+          </div>
+          <div class="incluye__item">
+            <dt>Hosting y soporte</dt>
+            <dd>Nosotros mantenemos la plataforma en línea, con copias de seguridad diarias de la base de datos.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="seccion seccion--clara" id="requisitos">
+      <div class="contenedor requisitos">
+        <h2>Lo que necesita para empezar</h2>
+        <ul class="requisitos__lista">
+          <li>Una cuenta de <strong>Payphone Business</strong>. El dinero va directo a su cuenta, no pasa por nosotros.</li>
+          <li>El listado de estudiantes en Excel, con la cédula de cada uno.</li>
+          <li>Los valores que quiere cobrar en el año.</li>
+        </ul>
+        <p class="requisitos__nota">Pago Educativo no emite facturas electrónicas: el comprobante es interno y usted sigue facturando con su sistema actual.</p>
+      </div>
+    </section>
+
+    <section class="contacto" id="contacto">
+      <div class="contenedor contacto__caja">
+        <h2>Le mostramos la plataforma con los datos de su institución</h2>
+        <p>Escríbanos con el nombre de su institución y cuántos estudiantes o deportistas tiene. Le respondemos para agendar una demostración.</p>
+        <a class="boton boton--invertido" href="mailto:hola@pagoeducativo.com?subject=Demostraci%C3%B3n%20de%20Pago%20Educativo">Escribir a hola@pagoeducativo.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <span class="marca marca--pie">
+        <span class="marca__nombre">Pago <span class="marca__educativo">Educativo</span></span>
+        <span class="marca__linea" aria-hidden="true"><span></span><span></span></span>
+      </span>
+      <p>Cobros en línea para instituciones educativas y deportivas de Ecuador.</p>
+      <p>© <span id="anio">2026</span> Pago Educativo</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

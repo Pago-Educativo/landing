@@ -1,0 +1,66 @@
+# Publica la página pública en el Droplet en cada push a main.
+#
+# Secrets del repositorio (Settings → Secrets and variables → Actions), los mismos de los otros repos:
+#   DEPLOY_HOST         IP o host del Droplet (ej. 203.0.113.10)
+#   DEPLOY_USER         usuario SSH (ej. root)
+#   DEPLOY_SSH_KEY      llave privada SSH con acceso al Droplet (sin contraseña)
+#   DEPLOY_KNOWN_HOSTS  salida de `ssh-keyscan -t ed25519 <host>` (fija la identidad del servidor)
+#
+# No se compila nada: son archivos estáticos que Caddy sirve desde /opt/pago-educativo/landing
+# (montada en el contenedor como /srv/landing). Basta con copiarlos.
+# Mientras falten los secrets, el job se salta sin fallar.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-landing
+  cancel-in-progress: false
+
+env:
+  RUTA: /opt/pago-educativo
+  CARPETA: landing
+
+jobs:
+  desplegar:
+    name: Publicar en el Droplet
+    runs-on: ubuntu-latest
+    environment: produccion
+    steps:
+      - name: Verificar configuración
+        id: config
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          if [ -z "$DEPLOY_HOST" ]; then
+            echo "::warning::Faltan los secrets DEPLOY_*; se omite el deploy."
+            echo "listo=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "listo=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.listo == 'true'
+
+      - name: Configurar SSH
+        if: steps.config.outputs.listo == 'true'
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Copiar archivos al servidor
+        if: steps.config.outputs.listo == 'true'
+        env:
+          DESTINO: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+        run: |
+          rsync -az --delete -e "ssh -i ~/.ssh/id_deploy" \
+            --exclude .git --exclude .github --exclude .gitignore --exclude README.md --exclude .DS_Store \
+            ./ "$DESTINO:$RUTA/$CARPETA/"
